@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: #16181d; color: #e8e8ea; font: 14px sans-serif; }
+  header { display: flex; gap: 8px; align-items: center; padding: 8px; }
+  #title { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  button, select, input { font: inherit; color: inherit; background: #2a2e37; border: 1px solid #444a57; border-radius: 6px; padding: 8px; }
+  button:disabled { opacity: .4; }
+  #view { flex: 1; min-height: 0; position: relative; }
+  canvas { display: block; touch-action: none; }
+  #msg { position: absolute; top: 8px; left: 8px; right: 8px; pointer-events: none; color: #ffd27a; }
+  #panel { padding: 8px; max-height: 45vh; overflow: auto; }
+  .row { display: grid; grid-template-columns: 64px repeat(3, 1fr); gap: 6px; margin-bottom: 6px; align-items: center; }
+  .row input { width: 100%; min-width: 0; }
+  #parts { width: 100%; margin-bottom: 6px; }
+  #about { padding: 8px; border-top: 1px solid #444a57; }
+  a { color: #8ab4ff; }
+</style>
+</head>
+<body>
+<header>
+  <button id="open">Open</button>
+  <button id="save" disabled>Save copy</button>
+  <span id="title">No file open</span>
+  <button id="info">Credits</button>
+</header>
+<div id="about" hidden>
+  Vortex Studio Mobile is an unofficial fan-made app. Its author does not work for Vortex and did not develop Vortex.
+  Vortex and Vortex Studio belong to their owners: <a href="https://playvortex.io">playvortex.io</a><br>
+  Uses three.js and fzstd (MIT licence).
+</div>
+<div id="view"><div id="msg"></div></div>
+<div id="panel" hidden>
+  <select id="parts"></select>
+  <div id="fields" hidden>
+    <div class="row"><span>Position</span><input data-f="pos" data-i="0"><input data-f="pos" data-i="1"><input data-f="pos" data-i="2"></div>
+    <div class="row"><span>Rotation</span><input data-f="rot" data-i="0"><input data-f="rot" data-i="1"><input data-f="rot" data-i="2"></div>
+    <div class="row"><span>Size</span><input data-f="size" data-i="0"><input data-f="size" data-i="1"><input data-f="size" data-i="2"></div>
+    <div class="row"><span>Color</span><input type="color" id="color"></div>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script src="fzstd.js"></script>
+<script src="vrtx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+build/
+.gradle/
+local.properties
+node_modules/
+app/src/main/assets/three.min.js
+app/src/main/assets/fzstd.js
+*.vrtx
+*.exe
